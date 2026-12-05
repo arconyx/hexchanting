@@ -69,7 +69,7 @@ jobs:
         # This pins to a commit sha because it's from a random user
         # Github, for some reason, deprecated their own action for this.
         # This commit is for the 2.5.0 release
-        uses: softprops/action-gh-release@v3.0.0
+        uses: softprops/action-gh-release@v3.0.5
         with:
           files: 'build/libs/**'
           overwrite_files: false
