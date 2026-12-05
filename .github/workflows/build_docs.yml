@@ -45,7 +45,7 @@ jobs:
         with:
           python-version-file: .python-version
         # v8.1.0
-      - uses: astral-sh/setup-uv@v8.1.0
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           activate-environment: true
           enable-cache: true
@@ -74,7 +74,7 @@ jobs:
         with:
           python-version-file: .python-version
       # v8.1.0
-      - uses: astral-sh/setup-uv@v8.1.0
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           activate-environment: true
           enable-cache: true
