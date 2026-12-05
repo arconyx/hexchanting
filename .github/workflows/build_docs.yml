@@ -40,7 +40,7 @@ jobs:
       pages-url: ${{ steps.build.outputs.pages-url }}
       deploy: ${{ github.event_name != 'pull_request' && contains(fromJson(env.HEXDOC_BRANCHES), github.ref_name) }}
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v6.3.0
         with:
           python-version-file: .python-version
@@ -69,7 +69,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v6.3.0
         with:
           python-version-file: .python-version
