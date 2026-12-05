@@ -22,7 +22,7 @@ jobs:
       artifact-metadata: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v6.1.0
       - name: Verify mod_version matches tag
         run: |
           # match mod_version=1.2.3
@@ -45,31 +45,31 @@ jobs:
           
           echo "Version in gradle.properties matches tag"
       - name: Setup JDK
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v5.7.0
         with:
           java-version: '21'
           distribution: 'temurin'
       - name: Setup Gradle
         # v6.1.0
-        uses: gradle/actions/setup-gradle@50e97c2cd7a37755bbfafc9c5b7cafaece252f6e
+        uses: gradle/actions/setup-gradle@v6.1.0
       - name: Create Modrinth release
         run: ./gradlew modrinth
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
       - name: Capture build artifacts
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           path: build/libs/
           if-no-files-found: error
       - name: Attest build
-        uses: actions/attest-build-provenance@v4
+        uses: actions/attest-build-provenance@v4.2.2
         with:
           subject-path: 'build/libs/**'
       - name: Create Github release
         # This pins to a commit sha because it's from a random user
         # Github, for some reason, deprecated their own action for this.
         # This commit is for the 2.5.0 release
-        uses: softprops/action-gh-release@b4309332981a82ec1c5618f44dd2e27cc8bfbfda
+        uses: softprops/action-gh-release@v3.0.0
         with:
           files: 'build/libs/**'
           overwrite_files: false
@@ -85,12 +85,12 @@ jobs:
     outputs:
       pages-url: ${{ steps.build.outputs.pages-url }}
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v6.1.0
+      - uses: actions/setup-python@v6.3.0
         with:
           python-version-file: .python-version
         # v8.1.0
-      - uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b
+      - uses: astral-sh/setup-uv@v8.1.0
         with:
           activate-environment: true
           enable-cache: true
@@ -98,7 +98,7 @@ jobs:
         run: uv sync --frozen --no-dev
       - id: build
         # v1.0.4
-        uses: hexdoc-dev/actions/build@632579eb9d6da75e1d697fdf4232356d7ef25f51
+        uses: hexdoc-dev/actions/build@v1.0.4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -113,12 +113,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v6.1.0
+      - uses: actions/setup-python@v6.3.0
         with:
           python-version-file: .python-version
         # v8.1.0
-      - uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b
+      - uses: astral-sh/setup-uv@v8.1.0
         with:
           activate-environment: true
           enable-cache: true
@@ -126,14 +126,14 @@ jobs:
         run: uv sync --frozen --no-dev
       - name: Merge new hexdoc build into existing book
         # v1.0.4
-        uses: hexdoc-dev/actions/merge@632579eb9d6da75e1d697fdf4232356d7ef25f51
+        uses: hexdoc-dev/actions/merge@v1.0.4
         with:
           release: true
           site-url: ${{ needs.build-hexdoc.outputs.pages-url }}
       # if you want to add extra things to your website (eg. Javadoc/Dokka), add it to _site/dst/docs here
       - name: Deploy to Pages
         # v1.0.4
-        uses: hexdoc-dev/actions/deploy-pages@632579eb9d6da75e1d697fdf4232356d7ef25f51
+        uses: hexdoc-dev/actions/deploy-pages@v1.0.4
         with:
           release: true
           merge: false
@@ -150,10 +150,10 @@ jobs:
       id-token: write
     steps:
       - name: Download package artifact
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: hexdoc-build
           path: dist
       - name: Publish to PyPI
         # v1.4.0
-        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        uses: pypa/gh-action-pypi-publish@v1.14.3
