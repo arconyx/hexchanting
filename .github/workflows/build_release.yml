@@ -22,7 +22,7 @@ jobs:
       artifact-metadata: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6.1.0
+        uses: actions/checkout@v7.0.1
       - name: Verify mod_version matches tag
         run: |
           # match mod_version=1.2.3
@@ -85,7 +85,7 @@ jobs:
     outputs:
       pages-url: ${{ steps.build.outputs.pages-url }}
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v6.3.0
         with:
           python-version-file: .python-version
@@ -113,7 +113,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v6.3.0
         with:
           python-version-file: .python-version
