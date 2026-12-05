@@ -86,7 +86,7 @@ jobs:
       pages-url: ${{ steps.build.outputs.pages-url }}
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-python@v6.3.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version-file: .python-version
         # v8.1.0
@@ -114,7 +114,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-python@v6.3.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version-file: .python-version
         # v8.1.0
