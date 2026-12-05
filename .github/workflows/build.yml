@@ -27,7 +27,7 @@ jobs:
           distribution: 'temurin'
       - name: Setup Gradle
         # v6.1.0
-        uses: gradle/actions/setup-gradle@v6.1.0
+        uses: gradle/actions/setup-gradle@v6.4.1
       - name: Build Hexchanting
         run: ./gradlew build
       - name: Capture build artifacts
