@@ -24,7 +24,7 @@ workflows:
         - 'gradle/actions@v6.4.1'
         - 'hexdoc-dev/actions@v1.0.4'
         - 'pypa/gh-action-pypi-publish@v1.14.3'
-        - 'softprops/action-gh-release@v3.0.5'
+        - 'softprops/action-gh-release@v3.0.6'
 dependencies:
     'actions/attest-build-provenance@v4.2.2':
         ref: 'v4.2.2'
@@ -138,8 +138,8 @@ dependencies:
         repo_id: 178055147
         uses:
             - 'actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405'
-    'softprops/action-gh-release@v3.0.5':
-        ref: 'v3.0.5'
-        commit: 'sha1-88b783939ccdbabad21b9a37510aed7fad5f2e60'
+    'softprops/action-gh-release@v3.0.6':
+        ref: 'v3.0.6'
+        commit: 'sha1-76df9a0d4636bcedaa4271df5a97749b18adabf5'
         owner_id: 2242
         repo_id: 204253808
